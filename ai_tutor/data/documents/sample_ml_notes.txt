@@ -1,0 +1,10 @@
+Machine Learning (ML) is a subset of artificial intelligence that focuses on building systems that learn from data. Instead of being explicitly programmed to perform a task, ML algorithms use historical data as input to predict new output values.
+
+There are three main types of Machine Learning:
+1. Supervised Learning: The algorithm learns from labeled data. Examples include classification (e.g., spam detection) and regression (e.g., predicting house prices).
+2. Unsupervised Learning: The algorithm learns from unlabeled data. It tries to find hidden structures or patterns. Examples include clustering (e.g., customer segmentation) and dimensionality reduction.
+3. Reinforcement Learning: The algorithm learns by interacting with an environment, receiving rewards or penalties based on its actions.
+
+Deep Learning is a specialized subset of Machine Learning based on artificial neural networks with multiple layers (hence "deep"). These networks attempt to simulate the behavior of the human brain to learn from large amounts of data.
+
+Python is the most popular programming language for ML and Data Science, primarily due to its rich ecosystem of libraries such as scikit-learn, TensorFlow, PyTorch, and pandas.

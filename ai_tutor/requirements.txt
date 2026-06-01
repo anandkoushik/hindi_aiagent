@@ -1,0 +1,11 @@
+torch
+transformers
+accelerate
+bitsandbytes
+faiss-cpu
+gradio
+librosa
+soundfile
+numpy
+scipy
+langchain-text-splitters

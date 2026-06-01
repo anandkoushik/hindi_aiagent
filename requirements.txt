@@ -1,0 +1,39 @@
+# =============================================================================
+# Hindi AI Agent - Requirements
+# Multilingual Hindi Chatbot System
+# =============================================================================
+
+# Core ML/AI
+torch>=2.0.0
+transformers>=4.36.0
+accelerate>=0.25.0
+
+# Whisper Speech-to-Text
+openai-whisper>=20231117
+
+# Quantization
+bitsandbytes>=0.41.0
+
+# Language Detection
+langdetect>=1.0.9
+
+# Audio Processing
+soundfile>=0.12.0
+librosa>=0.10.0
+
+# Utilities
+tqdm>=4.65.0
+colorama>=0.4.6
+
+# Optional: Future TTS
+# gTTS>=2.5.0
+# pyttsx3>=2.90
+
+# Optional: RAG Support
+# faiss-cpu>=1.7.4
+# sentence-transformers>=2.2.0
+# chromadb>=0.4.0
+
+# Optional: API Deployment
+# fastapi>=0.104.0
+# uvicorn>=0.24.0
