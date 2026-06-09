@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .custom-input {
+    @apply w-full bg-slate-800/70 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-[#5eead4] focus:ring-1 focus:ring-[#5eead4] transition-all;
+  }
+  
+  .nav-item {
+    @apply w-full text-left px-4 py-3.5 mb-3 rounded-xl text-[#64748b] bg-transparent hover:bg-[#5eead4]/15 hover:text-[#5eead4] hover:translate-x-1.5 transition-all duration-300 font-medium;
+  }
+  
+  .nav-item.active {
+    @apply bg-[#5eead4]/15 text-[#5eead4] font-semibold;
+  }
+
+  .chip {
+    @apply px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-sm text-[#5eead4] hover:bg-[#5eead4]/20 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer font-medium;
+  }
+
+  .chat-bubble-user {
+    @apply self-end bg-[#5eead4] text-[#0f172a] px-5 py-4 rounded-[20px] rounded-br-[4px] max-w-[80%] shadow-[0_4px_12px_rgba(0,0,0,0.15)] font-medium tracking-wide;
+  }
+  
+  .chat-bubble-bot {
+    @apply self-start bg-slate-800/90 text-[#f8fafc] px-5 py-4 rounded-[20px] rounded-bl-[4px] max-w-[80%] shadow-[0_4px_12px_rgba(0,0,0,0.15)] border border-white/10 font-medium tracking-wide leading-relaxed;
+  }
+
+  /* Custom Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}

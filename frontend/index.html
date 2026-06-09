@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindful AI</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style type="text/tailwindcss">
+        @theme {
+            --font-outfit: 'Outfit', sans-serif;
+        }
+    </style>
+    <style>
+        * { font-family: 'Outfit', sans-serif; }
+
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+        /* Sidebar nav-box hover glow */
+        .nav-box {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-box:hover {
+            background: rgba(94, 234, 212, 0.12);
+            border-color: rgba(94, 234, 212, 0.4);
+            box-shadow: 0 0 18px rgba(94, 234, 212, 0.15), inset 0 0 12px rgba(94, 234, 212, 0.05);
+            transform: translateX(4px);
+            color: #5eead4;
+        }
+        .nav-box.active {
+            background: rgba(94, 234, 212, 0.15);
+            border-color: rgba(94, 234, 212, 0.5);
+            box-shadow: 0 0 14px rgba(94, 234, 212, 0.12);
+            color: #5eead4;
+        }
+
+        /* Suggestion chip hover */
+        .suggestion-box {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .suggestion-box:hover {
+            background: rgba(94, 234, 212, 0.15);
+            border-color: rgba(94, 234, 212, 0.5);
+            box-shadow: 0 0 16px rgba(94, 234, 212, 0.15);
+            transform: translateY(-2px);
+            color: #5eead4;
+        }
+
+        /* Chat bubble animations */
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .bubble-user { animation: slideInRight 0.3s ease-out; }
+        .bubble-bot { animation: slideInLeft 0.3s ease-out; }
+
+        /* Language selector styling */
+        .lang-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%235eead4' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 32px;
+        }
+
+        /* Record button pulse when active */
+        @keyframes recordPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+        }
+        .recording-active {
+            animation: recordPulse 1.5s ease-in-out infinite;
+            background: #ef4444 !important;
+            border-color: #ef4444 !important;
+        }
+
+        /* ============================================================
+           LIGHT MODE OVERRIDES
+           ============================================================ */
+        body.light-mode {
+            background-color: #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+
+        body.light-mode #loginView {
+            background-color: rgba(15, 23, 42, 0.4) !important;
+        }
+
+        body.light-mode #loginView > div {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            border-color: rgba(15, 23, 42, 0.1) !important;
+            color: #0f172a !important;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        body.light-mode #loginView p {
+            color: #475569 !important;
+        }
+
+        body.light-mode #loginView input {
+            background-color: #f8fafc !important;
+            border-color: rgba(15, 23, 42, 0.15) !important;
+            color: #0f172a !important;
+        }
+
+        body.light-mode #loginView input::placeholder {
+            color: #94a3b8 !important;
+        }
+
+        body.light-mode #mainAppView > div:first-child {
+            background-color: #ffffff !important;
+            border-color: rgba(15, 23, 42, 0.08) !important;
+        }
+
+        body.light-mode #mainAppView h2,
+        body.light-mode #mainAppView h3 {
+            color: #0f172a !important;
+        }
+
+        body.light-mode #mainAppView p {
+            color: #475569 !important;
+        }
+
+        body.light-mode .nav-box {
+            border-color: rgba(15, 23, 42, 0.06) !important;
+            background-color: rgba(15, 23, 42, 0.02) !important;
+            color: #475569 !important;
+        }
+
+        body.light-mode .nav-box:hover {
+            background: rgba(13, 148, 136, 0.08) !important;
+            border-color: rgba(13, 148, 136, 0.3) !important;
+            color: #0d9488 !important;
+        }
+
+        body.light-mode .nav-box.active {
+            background: rgba(13, 148, 136, 0.12) !important;
+            border-color: rgba(13, 148, 136, 0.4) !important;
+            color: #0d9488 !important;
+        }
+
+        body.light-mode #mainAppView > div:last-child {
+            background-color: #f8fafc !important;
+        }
+
+        body.light-mode #mainAppView > div:last-child > div:first-child {
+            border-color: rgba(15, 23, 42, 0.06) !important;
+        }
+
+        body.light-mode #chatSection > div:first-child {
+            background-color: #ffffff !important;
+            border-color: rgba(15, 23, 42, 0.08) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+        }
+
+        body.light-mode #chatHistory {
+            background-color: #ffffff !important;
+        }
+
+        body.light-mode #emptyState {
+            color: #94a3b8 !important;
+        }
+
+        body.light-mode .bubble-bot {
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
+            border-color: rgba(15, 23, 42, 0.08) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02) !important;
+        }
+
+        body.light-mode .suggestion-box {
+            background-color: #ffffff !important;
+            border-color: rgba(15, 23, 42, 0.08) !important;
+            color: #475569 !important;
+        }
+
+        body.light-mode .suggestion-box:hover {
+            background-color: rgba(13, 148, 136, 0.08) !important;
+            border-color: rgba(13, 148, 136, 0.3) !important;
+            color: #0d9488 !important;
+        }
+
+        body.light-mode #textInput {
+            background-color: #ffffff !important;
+            border-color: rgba(15, 23, 42, 0.12) !important;
+            color: #0f172a !important;
+        }
+
+        body.light-mode #textInput::placeholder {
+            color: #94a3b8 !important;
+        }
+
+        body.light-mode #recordBtn {
+            background-color: #ffffff !important;
+            border-color: rgba(15, 23, 42, 0.1) !important;
+            color: #475569 !important;
+        }
+
+        body.light-mode #recordBtn:hover {
+            background-color: #f1f5f9 !important;
+            border-color: #0d9488 !important;
+            color: #0d9488 !important;
+        }
+
+        body.light-mode #langSelector {
+            color: #0d9488 !important;
+        }
+
+        body.light-mode #langSelector option {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        body.light-mode #settingsSection > div > div > div,
+        body.light-mode #accountSection > div > div {
+            background-color: #ffffff !important;
+            border-color: rgba(15, 23, 42, 0.08) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02) !important;
+        }
+
+        body.light-mode #settingsSection span.text-white,
+        body.light-mode #accountSection label,
+        body.light-mode #accountSection span.text-white {
+            color: #0f172a !important;
+        }
+
+        body.light-mode #settingsSection span.text-slate-400,
+        body.light-mode #accountSection p.text-slate-500 {
+            color: #475569 !important;
+        }
+
+        body.light-mode #settingsSection input[type="range"] {
+            background-color: #e2e8f0 !important;
+        }
+
+        body.light-mode #accountSection input {
+            background-color: #f8fafc !important;
+            border-color: rgba(15, 23, 42, 0.1) !important;
+            color: #0f172a !important;
+        }
+
+        body.light-mode #accountSection input:focus {
+            border-color: #0d9488 !important;
+        }
+
+        body.light-mode #settingsSection button#themeLightBtn {
+            border-color: #0d9488 !important;
+            background-color: rgba(13, 148, 136, 0.1) !important;
+            color: #0d9488 !important;
+        }
+
+        body.light-mode #settingsSection button#themeDarkBtn {
+            border-color: rgba(15, 23, 42, 0.1) !important;
+            background-color: #f8fafc !important;
+            color: #475569 !important;
+        }
+
+        body.light-mode #settingsSection button#themeDarkBtn:hover {
+            background-color: #f1f5f9 !important;
+        }
+
+        body.light-mode #headerUserAvatar {
+            box-shadow: 0 0 12px rgba(13, 148, 136, 0.25) !important;
+        }
+    </style>
+</head>
+<body class="bg-[#050505] text-white min-h-screen overflow-hidden flex">
+
+    <!-- ============ LOGIN VIEW ============ -->
+    <div id="loginView" class="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-xl z-50 transition-opacity duration-500">
+        <div class="bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_8px_40px_rgba(0,0,0,0.6)] max-w-[420px] w-full p-10 rounded-[24px] flex flex-col gap-5 text-center">
+            <h1 class="text-3xl font-bold bg-gradient-to-tr from-[#5eead4] to-[#34d399] bg-clip-text text-transparent">Mindful AI</h1>
+            <p class="text-slate-400 font-light text-sm">आपका व्यक्तिगत AI साथी। जारी रखने के लिए लॉग इन करें।</p>
+            
+            <input type="text" id="username" placeholder="Username (admin)" class="w-full bg-slate-800/70 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-[#5eead4] focus:ring-1 focus:ring-[#5eead4] transition-all" />
+            <input type="password" id="password" placeholder="Password (password)" class="w-full bg-slate-800/70 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-[#5eead4] focus:ring-1 focus:ring-[#5eead4] transition-all" />
+            
+            <button id="loginBtn" class="mt-2 bg-[#5eead4] hover:bg-[#34d399] text-[#0f172a] font-semibold py-3.5 rounded-xl transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(94,234,212,0.3)]">लॉग इन करें</button>
+            <button id="skipBtn" class="bg-transparent border border-[#5eead4] text-[#5eead4] hover:bg-[#5eead4]/10 font-medium py-3 rounded-xl transition-all duration-300">लॉग इन छोड़ें (Skip Login)</button>
+            
+            <p id="loginError" class="text-red-400 text-sm h-5 hidden">अमान्य क्रेडेंशियल्स.</p>
+        </div>
+    </div>
+
+    <!-- ============ MAIN APP ============ -->
+    <div id="mainAppView" class="flex w-full h-screen opacity-0 pointer-events-none transition-opacity duration-500">
+        
+        <!-- ===== SIDEBAR ===== -->
+        <div class="w-[260px] min-w-[260px] bg-white/[0.02] border-r border-white/8 py-8 px-5 flex flex-col">
+            <h2 class="text-white font-bold text-xl mb-1 px-1">पिछली बातचीत</h2>
+            <p class="text-slate-500 font-light text-xs mb-6 px-1">आपकी बातचीत</p>
+            
+            <!-- New Chat Button -->
+            <button id="newChatBtn" class="w-full bg-[#5eead4] hover:bg-[#34d399] text-[#0f172a] font-semibold py-3 px-4 rounded-xl mb-6 shadow-[0_4px_12px_rgba(94,234,212,0.15)] hover:shadow-[0_6px_18px_rgba(94,234,212,0.3)] transition-all duration-300 hover:-translate-y-0.5 text-sm">+ नई बातचीत</button>
+            
+            <!-- Nav Items as BOXES -->
+            <div class="flex-1 flex flex-col gap-3">
+                <button id="navChatBtn" class="nav-box active w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] text-slate-400 font-medium text-sm flex items-center gap-3">
+                    <span class="text-base">💬</span> वर्तमान बातचीत
+                </button>
+                <button id="navSettingsBtn" class="nav-box w-full text-left px-4 py-3 rounded-xl border border-white/8 bg-white/[0.02] text-slate-500 font-medium text-sm flex items-center gap-3">
+                    <span class="text-base">⚙️</span> सेटिंग्स
+                </button>
+            </div>
+            
+            <!-- Bottom items -->
+            <div class="flex flex-col gap-3 mt-auto">
+                <button id="navAccountBtn" class="nav-box w-full text-left px-4 py-3 rounded-xl border border-white/8 bg-white/[0.02] text-slate-500 font-medium text-sm flex items-center gap-3">
+                    <span class="text-base">👤</span> खाता
+                </button>
+                <button id="logoutBtn" class="nav-box w-full text-left px-4 py-3 rounded-xl border border-red-500/20 bg-red-500/5 text-red-400 font-medium text-sm flex items-center gap-3 hover:!bg-red-500/15 hover:!border-red-500/40 hover:!shadow-[0_0_14px_rgba(239,68,68,0.15)] hover:!text-red-300">
+                    <span class="text-base">🚪</span> लॉग आउट
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <div class="flex-1 flex flex-col h-screen max-h-screen overflow-hidden">
+            
+            <!-- Header -->
+            <div class="flex justify-between items-center px-10 py-5 border-b border-white/5">
+                <h1 class="text-2xl font-bold bg-gradient-to-tr from-[#5eead4] to-[#34d399] bg-clip-text text-transparent">Mindful AI</h1>
+                <div class="flex items-center gap-4">
+                    <!-- Language Selector — styled as a pill -->
+                    <div class="flex items-center gap-2 bg-white/[0.04] border border-white/10 rounded-full px-1 py-1">
+                        <span class="text-xs text-slate-500 pl-3">🌐</span>
+                        <select id="langSelector" class="lang-select bg-transparent text-[#5eead4] text-sm outline-none cursor-pointer font-medium pr-8 py-1">
+                            <option value="Hindi" class="bg-[#0f172a] text-white">हिंदी (Hindi)</option>
+                            <option value="Hinglish" class="bg-[#0f172a] text-white">हिंग्लिश (Hinglish)</option>
+                        </select>
+                    </div>
+                    <div id="headerUserAvatar" class="w-10 h-10 rounded-full bg-[#5eead4] text-[#0f172a] flex items-center justify-center font-bold text-sm">U</div>
+                </div>
+            </div>
+
+            <!-- Chat View Section -->
+            <div id="chatSection" class="flex-1 flex flex-col min-h-0">
+                <!-- Chat Container -->
+                <div class="flex flex-col flex-1 min-h-0 mx-10 my-4 bg-white/[0.02] border border-white/8 rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden relative">
+                    <div id="chatHistory" class="flex-1 overflow-y-auto p-6 flex flex-col gap-4 custom-scrollbar">
+                        <div class="flex justify-center items-center h-full text-slate-600 italic font-light text-sm" id="emptyState">
+                            कोई बातचीत नहीं। नीचे टाइप करें या बोलें।
+                        </div>
+                    </div>
+                    <!-- Stop Speech Button -->
+                    <button id="stopSpeechBtn" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 bg-red-500/90 hover:bg-red-600 text-white font-semibold px-4 py-2 rounded-full shadow-lg border border-red-400/30 flex items-center gap-2 text-xs transition-all duration-300 z-20 backdrop-blur-sm">
+                        🛑 आवाज़ रोकें (Stop Speech)
+                    </button>
+                </div>
+
+                <!-- Input Area -->
+                <div class="px-10 pb-8 pt-2">
+                    <!-- Suggestion Chips as BOXES -->
+                    <div class="flex gap-3 justify-center mb-4 flex-wrap">
+                        <button class="suggestion-box px-5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-slate-400 text-sm font-medium cursor-pointer">समुदाय पहले</button>
+                        <button class="suggestion-box px-5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-slate-400 text-sm font-medium cursor-pointer">पर्दे के पीछे</button>
+                        <button class="suggestion-box px-5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-slate-400 text-sm font-medium cursor-pointer">तनाव प्रबंधन</button>
+                        <button class="suggestion-box px-5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-slate-400 text-sm font-medium cursor-pointer">भावनात्मक सहायता</button>
+                    </div>
+                    
+                    <!-- Input Row -->
+                    <div class="flex items-center gap-3 max-w-[800px] mx-auto w-full">
+                        <!-- Mic Button -->
+                        <button id="recordBtn" class="w-[52px] h-[52px] shrink-0 rounded-full bg-slate-800/80 border border-white/10 hover:bg-slate-700 hover:border-[#5eead4]/40 hover:shadow-[0_0_12px_rgba(94,234,212,0.15)] flex items-center justify-center text-lg transition-all duration-300 text-slate-400">
+                            🎤
+                        </button>
+                        
+                        <!-- Text Input -->
+                        <div class="flex-1 relative">
+                            <input type="text" id="textInput" placeholder="अपना संदेश लिखें..." class="w-full bg-slate-800/60 border border-white/12 rounded-full px-6 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-[#5eead4]/60 focus:shadow-[0_0_16px_rgba(94,234,212,0.1)] backdrop-blur-md text-sm transition-all duration-300" />
+                            
+                            <!-- Recording overlay -->
+                            <div id="recordingOverlay" class="absolute inset-0 bg-slate-900/95 rounded-full border border-red-500/30 flex items-center justify-between px-4 hidden z-10 backdrop-blur-md">
+                                <div class="flex items-center gap-2 text-red-400 font-medium text-sm">
+                                    <span class="animate-pulse text-lg" id="recordDot">●</span> 
+                                    <span id="recordStatus">रिकॉर्डिंग...</span>
+                                    <span id="recordTimer" class="text-slate-400 text-xs font-mono ml-1">0:00</span>
+                                </div>
+                                <div class="flex gap-1.5">
+                                    <!-- Cancel: discard recording -->
+                                    <button id="cancelRecordBtn" class="w-8 h-8 rounded-full bg-red-500/20 border border-red-500/30 hover:bg-red-500/40 flex items-center justify-center text-sm transition-all duration-200" title="रद्द करें">❌</button>
+                                    <!-- Pause / Resume -->
+                                    <button id="pauseRecordBtn" class="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-500/30 hover:bg-amber-500/40 flex items-center justify-center text-sm transition-all duration-200" title="रोकें">⏸</button>
+                                    <!-- Send -->
+                                    <button id="uploadRecordBtn" class="w-8 h-8 rounded-full bg-[#5eead4] text-[#0f172a] hover:bg-[#34d399] flex items-center justify-center font-bold text-sm transition-all duration-200" title="भेजें">➤</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Send Button -->
+                        <button id="sendBtn" class="w-[52px] h-[52px] shrink-0 rounded-full bg-[#5eead4] hover:bg-[#34d399] text-[#0f172a] flex items-center justify-center text-lg transition-all duration-300 hover:scale-105 shadow-[0_4px_16px_rgba(94,234,212,0.25)] hover:shadow-[0_6px_20px_rgba(94,234,212,0.35)]">
+                            ➤
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings View Section -->
+            <div id="settingsSection" class="flex-1 flex flex-col p-10 overflow-y-auto hidden custom-scrollbar">
+                <div class="max-w-[700px] w-full mx-auto flex flex-col gap-8">
+                    <div>
+                        <h2 class="text-3xl font-bold bg-gradient-to-tr from-[#5eead4] to-[#34d399] bg-clip-text text-transparent mb-2">सेटिंग्स (Settings)</h2>
+                        <p class="text-slate-400 font-light text-sm">अपने AI साथी के व्यवहार और इंटरफ़ेस को अनुकूलित करें।</p>
+                    </div>
+
+                    <div class="flex flex-col gap-6">
+                        <!-- Theme Card -->
+                        <div class="bg-white/[0.02] border border-white/8 rounded-2xl p-6 flex flex-col gap-4">
+                            <div class="flex flex-col">
+                                <span class="text-base font-semibold text-white">🎨 थीम (Theme)</span>
+                                <span class="text-xs text-slate-400 mt-1">ऐप का स्वरूप चुनें।</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <button id="themeDarkBtn" class="flex-1 py-3 px-4 rounded-xl border border-[#5eead4] bg-[#5eead4]/10 text-[#5eead4] font-semibold text-sm flex items-center justify-center gap-2 transition-all duration-300">
+                                    🌙 डार्क मोड (Dark Mode)
+                                </button>
+                                <button id="themeLightBtn" class="flex-1 py-3 px-4 rounded-xl border border-white/10 bg-white/[0.02] text-slate-400 font-semibold text-sm flex items-center justify-center gap-2 transition-all duration-300 hover:bg-white/5">
+                                    ☀️ लाइट मोड (Light Mode)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Temperature Slider Card -->
+                        <div class="bg-white/[0.02] border border-white/8 rounded-2xl p-6 flex flex-col gap-4">
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-base font-semibold text-white">🧠 एआई रचनात्मकता (AI Creativity Level)</span>
+                                    <span id="tempValueDisplay" class="text-sm font-mono text-[#5eead4]">0.7 (संतुलित)</span>
+                                </div>
+                                <span class="text-xs text-slate-400 mt-1">AI उत्तरों में रचनात्मकता का स्तर बदलें।</span>
+                            </div>
+                            <input type="range" id="tempSlider" min="0.1" max="1.0" step="0.1" value="0.7" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#5eead4]" />
+                            <div class="flex justify-between text-[11px] text-slate-500 px-1">
+                                <span>तार्किक (0.1)</span>
+                                <span>संतुलित (0.7)</span>
+                                <span>रचनात्मक (1.0)</span>
+                            </div>
+                        </div>
+
+                        <!-- Other Options Card -->
+                        <div class="bg-white/[0.02] border border-white/8 rounded-2xl p-6 flex flex-col gap-4">
+                            <div class="flex flex-col">
+                                <span class="text-base font-semibold text-white">⚙️ अतिरिक्त विकल्प (Additional Options)</span>
+                                <span class="text-xs text-slate-400 mt-1">अन्य सेटिंग्स को नियंत्रित करें।</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between py-2 border-b border-white/5">
+                                <div class="flex flex-col">
+                                    <span class="text-sm font-medium text-slate-300">ऑटो ध्वनि प्लेयर (Auto Voice Output)</span>
+                                    <span class="text-xs text-slate-500">टेक्स्ट प्रतिक्रियाओं को आवाज में बदलें</span>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="ttsToggle" class="sr-only peer" />
+                                    <div class="w-11 h-6 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-slate-400 after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#5eead4] peer-checked:after:bg-[#0f172a]"></div>
+                                </label>
+                            </div>
+
+                            <div class="flex items-center justify-between py-2">
+                                <div class="flex flex-col">
+                                    <span class="text-sm font-medium text-slate-300">स्मार्ट सुधारात्मक संकेत (Strict Grammar Rules)</span>
+                                    <span class="text-xs text-slate-500">भाषा नियमों को मजबूती से लागू करें</span>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="strictRulesToggle" class="sr-only peer" checked />
+                                    <div class="w-11 h-6 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-slate-400 after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#5eead4] peer-checked:after:bg-[#0f172a]"></div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Reset Card -->
+                        <div class="bg-red-500/5 border border-red-500/20 rounded-2xl p-6 flex items-center justify-between">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-base font-semibold text-red-400">🚨 बातचीत साफ़ करें (Reset Data)</span>
+                                <span class="text-xs text-slate-500">सभी सहेजे गए इतिहास को तुरंत मिटाएं।</span>
+                            </div>
+                            <button id="resetAllBtn" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 font-semibold px-5 py-3 rounded-xl border border-red-500/30 transition-all duration-300">
+                                साफ़ करें
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account View Section -->
+            <div id="accountSection" class="flex-1 flex flex-col p-10 overflow-y-auto hidden custom-scrollbar">
+                <div class="max-w-[500px] w-full mx-auto flex flex-col gap-8">
+                    <div>
+                        <h2 class="text-3xl font-bold bg-gradient-to-tr from-[#5eead4] to-[#34d399] bg-clip-text text-transparent mb-2">खाता सेटिंग्स (Account Settings)</h2>
+                        <p class="text-slate-400 font-light text-sm">अपने प्रोफाइल विवरण और लॉगिन क्रेडेंशियल्स प्रबंधित करें।</p>
+                    </div>
+
+                    <div class="bg-white/[0.02] border border-white/8 rounded-2xl p-8 flex flex-col gap-6">
+                        <!-- Profile preview -->
+                        <div class="flex items-center gap-5 pb-6 border-b border-white/5">
+                            <div id="accountAvatar" class="w-16 h-16 rounded-full bg-[#5eead4] text-[#0f172a] flex items-center justify-center font-bold text-2xl shadow-[0_0_20px_rgba(94,234,212,0.25)]">
+                                U
+                            </div>
+                            <div class="flex flex-col">
+                                <span id="accountDisplayName" class="text-lg font-semibold text-white">User</span>
+                                <span class="text-xs text-[#5eead4] font-mono">सक्रिय उपयोगकर्ता (Active User)</span>
+                            </div>
+                        </div>
+
+                        <!-- Name field -->
+                        <div class="flex flex-col gap-2">
+                            <label for="accName" class="text-sm font-medium text-slate-300">अपना नाम (Your Name)</label>
+                            <input type="text" id="accName" class="w-full bg-slate-800/60 border border-white/12 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#5eead4] transition-all" />
+                        </div>
+
+                        <!-- Username field -->
+                        <div class="flex flex-col gap-2">
+                            <label for="accUsername" class="text-sm font-medium text-slate-300">यूज़रनेम (Username)</label>
+                            <input type="text" id="accUsername" class="w-full bg-slate-800/60 border border-white/12 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#5eead4] transition-all" />
+                            <p class="text-[11px] text-slate-500">लॉग इन करने के लिए इस्तेमाल किया जाने वाला यूज़रनेम।</p>
+                        </div>
+
+                        <!-- Password field -->
+                        <div class="flex flex-col gap-2">
+                            <label for="accPassword" class="text-sm font-medium text-slate-300">पासवर्ड (Password)</label>
+                            <input type="password" id="accPassword" class="w-full bg-slate-800/60 border border-white/12 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#5eead4] transition-all" />
+                        </div>
+
+                        <!-- Message notifications -->
+                        <div id="accountSuccessMsg" class="hidden text-emerald-400 text-sm font-medium bg-emerald-500/10 border border-emerald-500/20 px-4 py-3 rounded-xl flex items-center gap-2">
+                            ✅ विवरण सफलतापूर्वक सहेज लिया गया है!
+                        </div>
+                        <div id="accountErrorMsg" class="hidden text-red-400 text-sm font-medium bg-red-500/10 border border-red-500/20 px-4 py-3 rounded-xl flex items-center gap-2">
+                            ❌ सभी फ़ील्ड्स भरना अनिवार्य है।
+                        </div>
+
+                        <!-- Save btn -->
+                        <button id="saveAccountBtn" class="w-full mt-2 bg-[#5eead4] hover:bg-[#34d399] text-[#0f172a] font-semibold py-3.5 rounded-xl transition-all duration-300 hover:shadow-[0_6px_20px_rgba(94,234,212,0.3)] hover:-translate-y-0.5">
+                            विवरण सहेजें (Save Details)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="flex flex-col items-center gap-3">
+            <div class="w-10 h-10 border-[3px] border-[#5eead4]/20 border-t-[#5eead4] rounded-full animate-spin"></div>
+            <span class="text-slate-400 text-sm font-light animate-pulse">सोच रहा हूँ...</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

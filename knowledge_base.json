@@ -1,0 +1,51 @@
+[
+  {
+    "id": "1",
+    "topic": "Greeting",
+    "hinglish": "hello, namaste, kaise ho, kya haal hai",
+    "hindi": "नमस्ते! मैं एक AI सहायक हूँ। मैं आपकी कैसे मदद कर सकता हूँ?",
+    "english": "Hello, how are you?"
+  },
+  {
+    "id": "2",
+    "topic": "AI Capabilities",
+    "hinglish": "tum kya kar sakte ho, what can you do",
+    "hindi": "मैं एक उन्नत AI (कृत्रिम बुद्धिमत्ता) हूँ। मैं आपके सवालों के जवाब दे सकता हूँ, अनुवाद कर सकता हूँ, और कई अन्य कार्य कर सकता हूँ।",
+    "english": "What are your capabilities?"
+  },
+  {
+    "id": "3",
+    "topic": "Machine Learning",
+    "hinglish": "machine learning kya hai, ml samjhao",
+    "hindi": "मशीन लर्निंग (Machine Learning) कृत्रिम बुद्धिमत्ता की एक शाखा है जिसमें कंप्यूटर डेटा से सीखते हैं और अपने प्रदर्शन में सुधार करते हैं।",
+    "english": "Explain Machine Learning"
+  },
+  {
+    "id": "4",
+    "topic": "Neural Networks",
+    "hinglish": "neural network kaisa hota hai",
+    "hindi": "न्यूरल नेटवर्क (Neural Network) मानव मस्तिष्क से प्रेरित एक प्रणाली है। यह कई नोड्स (कृत्रिम न्यूरॉन्स) से बना होता है जो सूचनाओं को प्रोसेस करते हैं।",
+    "english": "What is a Neural Network?"
+  },
+  {
+    "id": "5",
+    "topic": "Large Language Models",
+    "hinglish": "llm kya hai, tum kya ho",
+    "hindi": "लार्ज लैंग्वेज मॉडल (LLM) एक ऐसा AI मॉडल है जिसे भारी मात्रा में टेक्स्ट डेटा पर प्रशिक्षित किया गया है। इसका उपयोग प्राकृतिक भाषा समझने और उत्पन्न करने के लिए किया जाता है।",
+    "english": "What is a Large Language Model?"
+  },
+  {
+    "id": "6",
+    "topic": "RAG (Retrieval-Augmented Generation)",
+    "hinglish": "rag kya hota hai",
+    "hindi": "RAG (Retrieval-Augmented Generation) एक ऐसी तकनीक है जिसमें AI मॉडल जवाब देने से पहले एक बाहरी डेटाबेस से सटीक जानकारी खोज कर लाता है।",
+    "english": "What is RAG?"
+  },
+  {
+    "id": "7",
+    "topic": "Farewell",
+    "hinglish": "bye, phir milenge, alvida",
+    "hindi": "अलविदा! अगर आपको भविष्य में किसी भी सहायता की आवश्यकता हो, तो बेझिझक पूछें। आपका दिन शुभ हो!",
+    "english": "Goodbye, see you later."
+  }
+]
